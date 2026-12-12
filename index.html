@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2d3eaa">
+  <meta name="description" content="在 Hachile OS 的像素桌面上翻看 Gunpowder 的网站、项目、博客和社群，打开终端，找找隐藏的彩蛋。">
+  <meta property="og:title" content="Hachile OS">
+  <meta property="og:description" content="Gunpowder 的个人网站桌面">
+  <meta property="og:image" content="https://os.hachile.org/assets/twilight.png">
+  <link rel="canonical" href="https://os.hachile.org/">
+  <link rel="icon" href="assets/icons/planet.png">
+  <link rel="preload" as="image" href="assets/twilight.png">
+  <link rel="preload" as="image" href="assets/companion.png">
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="apps.css">
+  <title>Hachile OS</title>
+</head>
+<body>
+  <div id="wallpaper" class="landscape" aria-hidden="true"></div>
+  <main id="desktop" aria-label="Hachile OS 桌面">
+    <nav id="shortcuts" aria-label="桌面图标"></nav>
+    <div id="windows"></div>
+    <button id="pet" type="button" title="点一下摸摸，双击让它回家" hidden><img src="assets/icons/cat.png" alt="桌面小猫"></button>
+  </main>
+  <div id="effects" aria-hidden="true"></div>
+  <div id="notice" role="status" hidden></div>
+  <section id="popup" hidden></section>
+  <footer id="taskbar" aria-label="任务栏">
+    <button type="button" class="start-key" id="start" aria-haspopup="true" aria-expanded="false" title="开始菜单">
+      <img class="pixel" src="assets/icons/planet.png" alt="">开始
+    </button>
+    <span class="bar-divider"></span>
+    <div id="tasks"></div>
+    <div id="tray">
+      <button id="sound" title="音量" aria-label="音量"></button>
+      <button id="network" title="网络状态" aria-label="网络状态"></button>
+      <button id="expand" title="全屏" aria-label="全屏"></button>
+      <button id="clock" title="日历" aria-label="日历"><time></time><span></span></button>
+      <button id="peek" title="显示桌面" aria-label="显示桌面"></button>
+    </div>
+  </footer>
+  <template id="window-ui">
+    <section class="window" role="dialog" tabindex="-1">
+      <header class="title-bar">
+        <img class="pixel" draggable="false" alt="">
+        <strong></strong>
+        <div class="window-controls">
+          <button data-op="min" aria-label="最小化" title="最小化"></button>
+          <button data-op="max" aria-label="最大化" title="最大化"></button>
+          <button data-op="close" aria-label="关闭" title="关闭"></button>
+        </div>
+      </header>
+      <div class="pane"></div>
+    </section>
+  </template>
+  <template id="welcome-ui">
+    <div class="welcome-screen">
+      <button class="mascot" title="和小电脑打个招呼" aria-label="和小电脑打个招呼"><img src="assets/companion.png" draggable="false" alt="微笑的像素电脑"></button>
+      <h1><img class="pixel" src="assets/wordmark.png" alt="Hachile OS"></h1>
+      <p>嗨，我是 <b>Gunpowder</b>！欢迎来到我的桌面。</p>
+      <div class="welcome-actions">
+        <button class="action primary" data-app="files"><img class="pixel" src="assets/icons/folder.png" alt="">浏览站点</button>
+        <button class="action" data-app="terminal"><img class="pixel" src="assets/icons/terminal.png" alt="">打开终端</button>
+      </div>
+    </div>
+  </template>
+  <template id="player-ui">
+    <div class="player">
+      <div class="now-playing">
+        <div class="album" aria-hidden="true"><div class="record"></div><div class="sleeve landscape"></div></div>
+        <div class="song-info">
+          <strong class="song"></strong>
+          <span>Hachile FM</span>
+          <div class="transport">
+            <button class="prev-track" title="上一首" aria-label="上一首"></button>
+            <button class="play" title="播放" aria-label="播放"></button>
+            <button class="next-track" title="下一首" aria-label="下一首"></button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <span class="elapsed">0:00</span>
+        <input type="range" min="0" max="1000" value="0" aria-label="播放进度">
+        <span class="duration"></span>
+      </div>
+    </div>
+  </template>
+  <noscript>请启用 JavaScript 进入桌面，也可以直接访问 <a href="https://site.hachile.org/">Hachile 站点目录</a>。</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
