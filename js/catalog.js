@@ -9,6 +9,7 @@ const records = [
   ["about", "portal", "Hachile Portal", "整个站群的门户。选择查看简历、个人主页，或进入更私人化的 Sky 世界。"],
   ["about", "home", "Home", "关于我、常用站点、运营的社群与联系方式，也可以在讨论区留言。"],
   ["about", "1", "Gunpowder Lab", "从研究、开发项目、写作和社群认识 Gunpowder，沿着作品找到各个个人站点。"],
+  ["about", "2", "Gunpowder Central 像素车站", "沿着像素列车的线路认识我，听着《末班车》看上海的昼夜交替。"],
   ["about", "cv", "CV", "学历、研究经历、开发项目、竞赛与荣誉的正式履历展示。"],
   ["about", "research", "Research", "科研与项目成果展示，涵盖数字孪生、计算机视觉、具身智能与 AI for Science。"],
   ["work", "blog", "Blog", "文章、课程笔记与思考的归档地。"],
@@ -39,7 +40,7 @@ const records = [
 ];
 
 const covers = {
-  home: 'pc', blog: 'book', gallery: 'photo', terminal: 'terminal', os: 'planet',
+  home: 'pc', '2': 'photo', blog: 'book', gallery: 'photo', terminal: 'terminal', os: 'planet',
   old: 'pc', tools: 'gear', cv: 'notes', news: 'book', sky: 'star', cloud: 'photo',
   site: 'folder', tjwild: 'book', research: 'notes', dev: 'terminal', pony: 'star'
 };
