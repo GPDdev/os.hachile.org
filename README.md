@@ -54,7 +54,9 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## 参与维护
 
-站点名称、分类和简介集中在 [js/catalog.js](js/catalog.js)。文件管理器和终端通过 [js/files.js](js/files.js) 共用路径、便笺和收藏。窗口行为在 [js/windows.js](js/windows.js)，命令解析在 [js/shell.js](js/shell.js)。
+站点名称、分类和简介集中在 [js/catalog.js](js/catalog.js)。启动时先显示内置目录，再从 [Site](https://site.hachile.org/) 补充新上线的子站。目录暂时无法访问时仍可使用内置清单。
+
+文件管理器和终端通过 [js/files.js](js/files.js) 共用路径、便笺和收藏。窗口行为在 [js/windows.js](js/windows.js)，命令解析在 [js/shell.js](js/shell.js)。
 
 修改后使用 Node.js 22 或更新版本运行 `node --test`，再用桌面和手机尺寸各打开一次网站。提交拉取请求时请说明复现或验证步骤，涉及界面的改动请附截图。
 

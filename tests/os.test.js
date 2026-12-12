@@ -58,6 +58,16 @@ test('Shell and file manager share paths, aliases and searches', () => {
   assert.equal(shell.cwd, '/sites');
 });
 
+test('New directory entries reach both the shell and the explorer without duplicates', () => {
+  const { files, shell } = desktop();
+  const entry = { id: 'example', title: 'Example', group: 'work', host: 'example.hachile.org', url: 'https://example.hachile.org/' };
+  assert.ok(files.addSites([entry]));
+  assert.equal(files.addSites([entry]), false);
+  assert.equal(files.search('example').length, 1);
+  assert.match(shell.run('cat ~/work/example'), /example.hachile.org/);
+  assert.equal(desktop().files.resolve('example'), undefined);
+});
+
 test('Visitors can add and remove favorites across sessions', () => {
   const { files, reload } = desktop();
   files.toggleFavorite('sky');

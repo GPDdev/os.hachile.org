@@ -25,6 +25,7 @@ const records = [
   ["work", "site", "The Hachile Project", "查看站点目录、Hachile 的宗旨与更新日志。"],
   ["community", "groups", "Groups", "校园与兴趣社群档案，以及重点社群的独立展览。"],
   ["community", "tjai", "TJAI", "同济 AI 大模型交流群官网，按日常交流、学术讨论、校内交流和商业推广查找 QQ 群号。"],
+  ["community", "team", "同济组队广场", "按项目类型、技能和校区找队友，发布招募，处理入队申请。"],
   ["community", "bot", "Bot Lab", "小五、Ponylonia 与 Hachile 等 QQ 机器人的展示空间。"],
   ["community", "sky", "Sky", "以小马国地图展开的个人主题站，认识 Pegasus Bluie 的世界。"],
   ["community", "cloud", "云中城", "蓝色小天马天蓝晨风的个人主页。在云中城探索场景，翻阅小马画册，找到常去的站点。"],
@@ -50,9 +51,30 @@ export const sites = records.map(([group, id, title, description]) => {
   return { group, id, title, description, host, url: 'https://' + host + '/', icon: covers[id] || 'globe' };
 });
 
-export function searchSites(query) {
+// Supplement the bundled list in the background. Only read text and first-party
+// root URLs from the directory. Its HTML is never attached to the desktop.
+export async function readDirectory() {
+  const response = await fetch('https://site.hachile.org/', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!response.ok) return [];
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const entries = [];
+  for (const { id: group } of groups) {
+    for (const link of page.querySelectorAll('#branch-' + group + ' .site-link')) {
+      const url = link.getAttribute('href');
+      const title = link.querySelector('.site-name')?.firstChild?.textContent.trim();
+      const description = link.querySelector('.site-description')?.textContent.trim();
+      const match = /^https:\/\/([a-z0-9-]+)\.hachile\.org\/$/.exec(url);
+      if (match && title && description) {
+        entries.push({ id: match[1], host: match[1] + '.hachile.org', url, group, title, description, icon: 'globe' });
+      }
+    }
+  }
+  return entries;
+}
+
+export function searchSites(query, directory = sites) {
   const words = query.toLowerCase().trim().split(/\s+/);
-  return sites.filter(site => {
+  return directory.filter(site => {
     const text = [site.host, site.title, site.description, site.id].join(' ').toLowerCase();
     return words.every(word => text.includes(word));
   });

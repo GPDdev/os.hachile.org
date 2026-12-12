@@ -11,18 +11,19 @@ const folders = [
   directory('/trash', '回收站', 'trash')
 ];
 const branches = groups.map(g => directory('/sites/' + g.id, g.title, g.icon));
-const links = sites.map(s => ({ ...s, type: 'site', name: s.id, path: '/sites/' + s.group + '/' + s.id }));
+const asLink = s => ({ ...s, type: 'site', name: s.id, path: '/sites/' + s.group + '/' + s.id });
 const docs = Object.entries(texts).map(([name, text]) => ({
   type: 'text', name, title: name, text, icon: 'notes',
   path: name.startsWith('.') ? '/sites/' + name : '/documents/' + name
 }));
-const fixed = [root, ...folders, ...branches, ...links, ...docs];
+const fixed = [root, ...folders, ...branches, ...docs];
 
 export function parent(path) {
   return path.substring(0, path.lastIndexOf('/')) || '/';
 }
 
 export function createFiles(initial, save) {
+  const links = sites.map(asLink);
   const favorites = new Set(initial?.favorites || []);
   const notes = initial?.notes ?? [
     { name: '不要打开.txt', text: '喵？我被藏在这里了！\n\n在终端里输入 meow，把我带回桌面吧。再输入一次，我就回家。', deleted: true }
@@ -32,7 +33,7 @@ export function createFiles(initial, save) {
     const path = (note.deleted ? '/trash/' : '/documents/') + note.name;
     return { type: 'note', path, name: note.name, title: note.name, icon: 'notes', note };
   }
-  const all = () => [...fixed, ...notes.map(fileFor)];
+  const all = () => [...fixed, ...links, ...notes.map(fileFor)];
   function resolve(value, cwd = '/') {
     const query = value.trim().replace(/^~(?=\/|$)/, '/sites');
     const parts = query.startsWith('/') ? [] : cwd.split('/').filter(Boolean);
@@ -57,9 +58,15 @@ export function createFiles(initial, save) {
   }
   return {
     folders, branches, links, favorites, resolve, list,
+    addSites(entries) {
+      const size = links.length;
+      for (const entry of entries) {
+        if (!links.some(link => link.id === entry.id)) links.push(asLink(entry));
+      }
+      return links.length !== size;
+    },
     search(query) {
-      const results = new Set(searchSites(query).map(s => s.id));
-      return links.filter(s => results.has(s.id));
+      return searchSites(query, links);
     },
     toggleFavorite(id) {
       if (favorites.has(id)) favorites.delete(id);

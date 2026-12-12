@@ -1,6 +1,7 @@
 import { $, element, icon, symbol, button, tool, clamp, loadSetting, saveSetting, notify } from './ui.js';
 import { openWindow, showDesktop, closeAll } from './windows.js';
 import { createFiles } from './files.js';
+import { readDirectory } from './catalog.js';
 import { explorer, webView, textEditor } from './explorer.js';
 import { terminal } from './terminal.js';
 import { player, volumeControls } from './player.js';
@@ -305,3 +306,10 @@ function boot() {
   }
 }
 boot();
+readDirectory().then(entries => {
+  if (!files.addSites(entries)) return;
+  fileWindow?.refresh();
+  $('.start-menu input')?.dispatchEvent(new Event('input'));
+}).catch(() => {
+  // Network or directory unavailable. The built-in catalog remains usable.
+});
